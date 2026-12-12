@@ -1,110 +1,111 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { itemReveal, sectionReveal, softViewport } from '../lib/motion';
+import { motion } from 'framer-motion';
+import { groupReveal, itemReveal, sectionReveal, softViewport } from '../lib/motion';
 
 const visionItems = [
-  { num: '01', text: 'Eliminate repetitive manual workflows that drain your team\'s capacity.' },
-  { num: '02', text: 'Build intelligent systems that work while your team focuses on strategy.' },
-  { num: '03', text: 'Scale operations without scaling headcount through smart automation.' },
+  {
+    num: '01',
+    title: 'Remove Repetitive Busywork',
+    text: 'Eliminate manual copy-pasting, spreadsheet chasing, and repetitive handoffs that drain your team’s daily capacity.',
+  },
+  {
+    num: '02',
+    title: 'Connect Every Touchpoint',
+    text: 'Keep WhatsApp conversations, email follow-ups, and lead records synchronized automatically so nothing slips through.',
+  },
+  {
+    num: '03',
+    title: 'Scale Without Adding Chaos',
+    text: 'Handle growing enquiry and delivery volume with dependable systems rather than constantly expanding manual admin.',
+  },
 ];
 
-function VisionItem({ item }: { item: typeof visionItems[0] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.9', 'start 0.5'] });
-  const x = useTransform(scrollYProgress, [0, 1], [22, 0]);
-  const op = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const scale = useTransform(scrollYProgress, [0, 1], [0.985, 1]);
-  const filter = useTransform(scrollYProgress, [0, 1], ['blur(10px)', 'blur(0px)']);
-
-  return (
-    <motion.div
-      ref={ref}
-      style={{ x, opacity: op, scale, filter }}
-      className="flex gap-6 items-start border-l border-white/10 pl-6 py-4 hover:border-white/30 transition-colors duration-300"
-    >
-      <span className="font-serif text-gray-700 text-sm shrink-0">{item.num}</span>
-      <p className="font-sans text-sm text-gray-500 leading-relaxed">{item.text}</p>
-    </motion.div>
-  );
-}
-
 export default function Vision() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const lineWidth = useTransform(scrollYProgress, [0.1, 0.5], ['0%', '100%']);
-  const labelOpacity = useTransform(scrollYProgress, [0, 0.12], [0, 1]);
-  const sectionOpacity = useTransform(scrollYProgress, [0, 0.16, 0.84, 1], [0, 1, 1, 0.18]);
-  const sectionY = useTransform(scrollYProgress, [0, 0.22, 0.82, 1], [54, 0, 0, -36]);
-
   return (
-    <section id="vision" ref={ref} className="relative min-h-screen flex items-center py-32">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.02)_0%,transparent_70%)]" />
-
-      <motion.div style={{ opacity: sectionOpacity, y: sectionY }} className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full">
-        <motion.div style={{ opacity: labelOpacity }} className="mb-16">
-          <span className="text-xs tracking-[0.35em] uppercase text-gray-600 font-sans">
+    <section id="vision" className="relative py-24 md:py-32 scroll-mt-20 border-t border-white/10">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full">
+        <motion.div
+          variants={itemReveal}
+          initial="hidden"
+          whileInView="show"
+          viewport={softViewport}
+          className="mb-12 md:mb-16"
+        >
+          <span className="text-xs tracking-[0.35em] uppercase text-gray-400 font-sans">
             02 — The Vision
           </span>
-          <motion.div
-            className="h-px bg-white/20 mt-4"
-            style={{ width: lineWidth }}
-          />
+          <div className="h-px bg-white/15 mt-4 w-full" />
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-start">
           <div>
             <motion.h2
-              className="font-serif text-[clamp(3rem,7vw,6rem)] leading-[0.9] font-light text-white mb-10"
+              className="font-serif text-[clamp(2.5rem,6.5vw,5.25rem)] leading-[0.95] font-light text-white mb-8"
               variants={sectionReveal}
               initial="hidden"
               whileInView="show"
               viewport={softViewport}
             >
-              The Vision
+              Built for Teams That Value Focus
             </motion.h2>
 
             <motion.p
-              className="font-sans text-base text-gray-400 leading-relaxed mb-8"
+              className="font-sans text-base text-gray-300 leading-relaxed mb-6 max-w-xl"
               variants={itemReveal}
               initial="hidden"
               whileInView="show"
               viewport={softViewport}
             >
-              Businesses should spend less time managing repetitive work and more time creating value.
+              Founders, service businesses, and operations teams should spend their energy serving clients and making strategic decisions—not manually moving data between tools or chasing routine follow-ups.
             </motion.p>
 
             <motion.p
-              className="font-sans text-sm text-gray-600 leading-relaxed"
+              className="font-sans text-sm text-gray-400 leading-relaxed max-w-xl"
               variants={itemReveal}
               initial="hidden"
               whileInView="show"
               viewport={softViewport}
             >
-              Through intelligent automation, streamlined systems, and modern workflows, Ayvan Solutions helps organizations reclaim their time and operate more efficiently.
+              Ayvan Solutions designs practical automation and AI-powered systems around the way your business already operates, turning disconnected daily tasks into quiet, reliable infrastructure.
             </motion.p>
           </div>
 
-          <div className="space-y-6">
-            {visionItems.map((item, i) => (
-              <VisionItem key={i} item={item} />
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-24 relative overflow-hidden">
           <motion.div
-            className="border border-white/5 p-12 md:p-20"
-            variants={sectionReveal}
+            className="space-y-6"
+            variants={groupReveal}
             initial="hidden"
             whileInView="show"
             viewport={softViewport}
           >
-            <p className="font-serif text-[clamp(1.5rem,4vw,3rem)] text-white/90 font-light leading-relaxed text-center italic">
-              &ldquo;Time is the only asset you can never earn back.&rdquo;
-            </p>
+            {visionItems.map((item) => (
+              <motion.div
+                key={item.num}
+                variants={itemReveal}
+                className="flex gap-6 items-start border-l border-white/15 pl-6 py-3 hover:border-white/40 transition-colors duration-300"
+              >
+                <span className="font-serif text-gray-400 text-base shrink-0 pt-0.5">{item.num}</span>
+                <div>
+                  <h3 className="font-sans text-sm font-medium text-white mb-1.5 tracking-wide">
+                    {item.title}
+                  </h3>
+                  <p className="font-sans text-sm text-gray-400 leading-relaxed">{item.text}</p>
+                </div>
+              </motion.div>
+            ))}
           </motion.div>
         </div>
-      </motion.div>
+
+        <motion.div
+          className="mt-16 md:mt-24 border border-white/10 p-8 sm:p-12 md:p-16"
+          variants={sectionReveal}
+          initial="hidden"
+          whileInView="show"
+          viewport={softViewport}
+        >
+          <p className="font-serif text-[clamp(1.5rem,3.6vw,2.75rem)] text-white/95 font-light leading-relaxed text-center italic">
+            &ldquo;Time is the only asset you can never earn back.&rdquo;
+          </p>
+        </motion.div>
+      </div>
     </section>
   );
 }

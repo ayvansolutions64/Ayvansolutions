@@ -1,39 +1,33 @@
-import { useRef, useState } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { X, Check } from 'lucide-react';
 import { appleEase, itemReveal, sectionReveal, softViewport } from '../lib/motion';
 
-const before = [
-  'Manual Tasks',
-  'Repeated Data Entry',
-  'Human Errors',
-  'Slow Processes',
-  'Lost Time',
+const beforeItems = [
+  'Enquiries scattered across email, WhatsApp, and spreadsheets',
+  'Slow manual replies leading to cold or lost prospects',
+  'Repeated data entry between forms, sheets, and CRMs',
+  'Inconsistent follow-ups when the team gets busy',
+  'Founders and managers pulled into routine coordination',
 ];
 
-const after = [
-  'Automated Workflows',
-  'Accurate Systems',
-  'Faster Operations',
-  'Scalable Processes',
-  'More Time for Growth',
+const afterItems = [
+  'Every enquiry captured and organized in one clear pipeline',
+  'Instant WhatsApp & email acknowledgements sent automatically',
+  'Connected workflows syncing data cleanly across your tools',
+  'Scheduled follow-ups and alerts that never forget a lead',
+  'AI-assisted summaries and routing so teams act faster',
 ];
 
 export default function BeforeAfter() {
   const [active, setActive] = useState<'before' | 'after'>('before');
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const sectionOpacity = useTransform(scrollYProgress, [0, 0.16, 0.86, 1], [0, 1, 1, 0.16]);
-  const sectionY = useTransform(scrollYProgress, [0, 0.22, 0.82, 1], [56, 0, 0, -34]);
 
-  const items = active === 'before' ? before : after;
+  const items = active === 'before' ? beforeItems : afterItems;
   const isAfter = active === 'after';
 
   return (
-    <section ref={ref} className="relative py-32 overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(255,255,255,0.02)_0%,transparent_70%)]" />
-
-      <motion.div style={{ opacity: sectionOpacity, y: sectionY }} className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
+    <section id="transformation" className="relative py-24 md:py-32 scroll-mt-20 border-t border-white/10">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
         <motion.div
           variants={itemReveal}
           initial="hidden"
@@ -41,32 +35,52 @@ export default function BeforeAfter() {
           viewport={softViewport}
           className="mb-4"
         >
-          <span className="text-xs tracking-[0.35em] uppercase text-gray-600 font-sans">
+          <span className="text-xs tracking-[0.35em] uppercase text-gray-400 font-sans">
             04 — Transformation
           </span>
         </motion.div>
 
-        <motion.h2
-          className="font-serif text-[clamp(2.5rem,6vw,5rem)] font-light text-white leading-[0.9] mb-16"
-          variants={sectionReveal}
-          initial="hidden"
-          whileInView="show"
-          viewport={softViewport}
-        >
-          Before vs After
-        </motion.h2>
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 md:mb-16 gap-6">
+          <motion.h2
+            className="font-serif text-[clamp(2.5rem,6vw,4.75rem)] font-light text-white leading-[0.95]"
+            variants={sectionReveal}
+            initial="hidden"
+            whileInView="show"
+            viewport={softViewport}
+          >
+            Before vs After
+          </motion.h2>
+          <motion.p
+            variants={itemReveal}
+            initial="hidden"
+            whileInView="show"
+            viewport={softViewport}
+            className="font-sans text-sm text-gray-400 max-w-md leading-relaxed"
+          >
+            Compare how day-to-day operations feel when tasks depend on manual chasing versus structured automation.
+          </motion.p>
+        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start">
           <div>
-            <div className="flex border border-white/10 mb-10 max-w-xs">
+            <div
+              role="tablist"
+              aria-label="Operational comparison"
+              className="flex border border-white/15 mb-8 max-w-xs"
+            >
               {(['before', 'after'] as const).map((tab) => (
                 <button
                   key={tab}
+                  type="button"
+                  role="tab"
+                  id={`tab-${tab}`}
+                  aria-selected={active === tab}
+                  aria-controls={`panel-${tab}`}
                   onClick={() => setActive(tab)}
-                  className={`flex-1 py-3 text-xs tracking-[0.2em] uppercase font-sans transition-all duration-300 ${
+                  className={`flex-1 py-3 text-xs tracking-[0.2em] uppercase font-sans transition-colors duration-300 ${
                     active === tab
-                      ? 'bg-white text-black'
-                      : 'text-gray-500 hover:text-white'
+                      ? 'bg-white text-black font-medium'
+                      : 'text-gray-400 hover:text-white'
                   }`}
                 >
                   {tab}
@@ -74,126 +88,121 @@ export default function BeforeAfter() {
               ))}
             </div>
 
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active}
-                initial={{ opacity: 0, x: active === 'after' ? 18 : -18, filter: 'blur(10px)' }}
-                animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, x: active === 'after' ? -18 : 18, filter: 'blur(10px)' }}
-                transition={{ duration: 0.55, ease: appleEase }}
-                className="space-y-4"
-              >
-                {items.map((item, i) => (
-                  <motion.div
-                    key={item}
-                    className={`flex items-center gap-4 p-4 border transition-colors ${
-                      isAfter
-                        ? 'border-white/10 hover:border-white/20'
-                        : 'border-white/5 hover:border-white/10'
-                    }`}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.055, duration: 0.5, ease: appleEase }}
-                  >
-                    <div className={`p-1 ${isAfter ? 'bg-white/10' : 'bg-white/5'}`}>
-                      {isAfter ? (
-                        <Check size={12} className="text-white" />
-                      ) : (
-                        <X size={12} className="text-gray-500" />
-                      )}
+            <div
+              role="tabpanel"
+              id={`panel-${active}`}
+              aria-labelledby={`tab-${active}`}
+            >
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={active}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.3, ease: appleEase }}
+                  className="space-y-3"
+                >
+                  {items.map((item) => (
+                    <div
+                      key={item}
+                      className={`flex items-start gap-4 p-4 border transition-colors ${
+                        isAfter
+                          ? 'border-white/20 bg-white/[0.02]'
+                          : 'border-white/10 bg-black'
+                      }`}
+                    >
+                      <div className={`p-1 mt-0.5 shrink-0 ${isAfter ? 'bg-white text-black' : 'bg-white/10 text-gray-300'}`}>
+                        {isAfter ? <Check size={12} /> : <X size={12} />}
+                      </div>
+                      <span className={`font-sans text-sm leading-relaxed ${isAfter ? 'text-white' : 'text-gray-300'}`}>
+                        {item}
+                      </span>
                     </div>
-                    <span className={`font-sans text-sm ${isAfter ? 'text-white' : 'text-gray-500'}`}>
-                      {item}
-                    </span>
-                  </motion.div>
-                ))}
-              </motion.div>
-            </AnimatePresence>
+                  ))}
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
 
-          <div className="hidden lg:block relative h-[420px]">
+          <div className="relative min-h-[280px] lg:min-h-[388px] border border-white/10 p-6 sm:p-8 flex flex-col justify-between bg-white/[0.015]">
+            <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+              <span className="text-xs tracking-[0.25em] uppercase text-gray-400 font-sans">
+                {isAfter ? 'Automated System State' : 'Manual Process State'}
+              </span>
+              <span
+                className={`text-[11px] tracking-[0.2em] uppercase px-2.5 py-1 border font-sans ${
+                  isAfter
+                    ? 'border-white/40 text-white'
+                    : 'border-white/15 text-gray-400'
+                }`}
+              >
+                {isAfter ? 'Streamlined' : 'Friction'}
+              </span>
+            </div>
+
             <AnimatePresence mode="wait">
               {active === 'before' ? (
                 <motion.div
                   key="before-viz"
-                  className="absolute inset-0 flex flex-col items-center justify-center gap-6"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.65, ease: appleEase }}
+                  transition={{ duration: 0.3, ease: appleEase }}
+                  className="space-y-5 my-auto"
                 >
-                  <div className="relative w-full h-full border border-white/5 p-8 overflow-hidden">
-                    <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,transparent,transparent_30px,rgba(255,255,255,0.02)_30px,rgba(255,255,255,0.02)_31px)]" />
-                    <div className="relative z-10 space-y-4">
-                      {before.map((item, i) => (
-                        <motion.div
-                          key={i}
-                          className="flex items-center gap-3"
-                          animate={{ x: [0, i % 2 === 0 ? 3 : -3, 0] }}
-                          transition={{ duration: 2 + i * 0.3, repeat: Infinity, ease: 'easeInOut' }}
-                        >
-                          <div className="w-2 h-2 bg-white/20 rounded-full" />
-                          <div
-                            className="h-px bg-white/10 flex-1"
-                            style={{ width: `${40 + i * 12}%` }}
-                          />
-                          <span className="text-xs text-gray-700 font-sans tracking-widest uppercase shrink-0">
-                            {item}
-                          </span>
-                        </motion.div>
-                      ))}
+                  {['Enquiry Inbox', 'Manual Sheet Update', 'Delayed Follow-Up', 'Missed Handoff'].map((step, i) => (
+                    <div key={step} className="flex items-center gap-3">
+                      <div className="w-2 h-2 rounded-full bg-white/25 shrink-0" />
+                      <div
+                        className="h-px bg-white/15"
+                        style={{ width: `${30 + i * 14}%` }}
+                      />
+                      <span className="text-xs text-gray-400 font-sans tracking-wider uppercase">
+                        {step}
+                      </span>
                     </div>
-                    <div className="absolute bottom-4 right-4 text-xs text-gray-700 tracking-widest uppercase font-sans">
-                      Manual Operations
-                    </div>
-                  </div>
+                  ))}
                 </motion.div>
               ) : (
                 <motion.div
                   key="after-viz"
-                  className="absolute inset-0"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.65, ease: appleEase }}
+                  transition={{ duration: 0.3, ease: appleEase }}
+                  className="space-y-5 my-auto"
                 >
-                  <div className="w-full h-full border border-white/10 p-8 overflow-hidden relative">
-                    <div className="absolute inset-0">
-                      {[...Array(5)].map((_, i) => (
-                        <motion.div
-                          key={i}
-                          className="absolute h-px bg-gradient-to-r from-transparent via-white/20 to-transparent w-full"
-                          style={{ top: `${20 + i * 15}%` }}
-                          animate={{ x: ['-100%', '100%'] }}
-                          transition={{
-                            duration: 3 + i * 0.4,
-                            delay: i * 0.6,
-                            repeat: Infinity,
-                            ease: 'linear',
-                          }}
-                        />
-                      ))}
+                  {[
+                    '01. Trigger — Lead or event received',
+                    '02. Qualify — AI & rules organize details',
+                    '03. Respond — WhatsApp & email sent immediately',
+                    '04. Sync — CRM & team tasks updated cleanly',
+                  ].map((step) => (
+                    <div key={step} className="flex items-center gap-3">
+                      <div className="w-2 h-2 rounded-full bg-white shrink-0" />
+                      <div className="h-px bg-white/25 flex-1 max-w-[48px]" />
+                      <span className="text-xs text-white font-sans tracking-wider">
+                        {step}
+                      </span>
                     </div>
-                    <div className="relative z-10 space-y-4">
-                      {after.map((item, i) => (
-                        <div key={i} className="flex items-center gap-3">
-                          <div className="w-2 h-2 bg-white/60 rounded-full" />
-                          <span className="text-xs text-gray-300 font-sans tracking-widest uppercase">
-                            {item}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="absolute bottom-4 right-4 text-xs text-gray-400 tracking-widest uppercase font-sans">
-                      Automated Systems
-                    </div>
-                  </div>
+                  ))}
                 </motion.div>
               )}
             </AnimatePresence>
+
+            <div className="border-t border-white/10 pt-4 mt-6 flex items-center justify-between text-xs text-gray-400 font-sans">
+              <span>{isAfter ? 'Consistent, trackable execution' : 'Depends on manual availability'}</span>
+              <button
+                type="button"
+                onClick={() => setActive(isAfter ? 'before' : 'after')}
+                className="uppercase tracking-[0.18em] text-white hover:underline"
+              >
+                Switch to {isAfter ? 'Before' : 'After'}
+              </button>
+            </div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

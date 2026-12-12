@@ -1,31 +1,70 @@
-import { useRef } from 'react';
 import { motion } from 'framer-motion';
-import { useScroll, useTransform } from 'framer-motion';
-import { Workflow, Brain, Users, Mail, Target, BarChart2, Settings, Layers } from 'lucide-react';
+import { ArrowRight, Workflow, MessageSquare, Target, Brain } from 'lucide-react';
 import { cardReveal, groupReveal, itemReveal, sectionReveal, softViewport } from '../lib/motion';
 
+interface ServicesProps {
+  onEnquire: (serviceTitle: string) => void;
+}
+
 const services = [
-  { icon: Workflow, title: 'Workflow Automation', desc: 'Design and deploy end-to-end automated workflows that replace manual, multi-step processes.' },
-  { icon: Brain, title: 'AI Integrations', desc: 'Embed AI capabilities into your operations for intelligent decision-making and processing.' },
-  { icon: Users, title: 'CRM Automation', desc: 'Automate your customer relationship management — from onboarding to follow-ups.' },
-  { icon: Mail, title: 'Email Automation', desc: 'Build sophisticated email sequences that nurture leads and customers automatically.' },
-  { icon: Target, title: 'Lead Management', desc: 'Capture, qualify, and route leads automatically to the right team member instantly.' },
-  { icon: BarChart2, title: 'Reporting Automation', desc: 'Generate and distribute accurate reports automatically on any schedule you need.' },
-  { icon: Settings, title: 'Business Process Optimization', desc: 'Analyze, redesign, and automate your core business processes for maximum efficiency.' },
-  { icon: Layers, title: 'Internal Operations Automation', desc: 'Streamline internal ops — from HR workflows to finance processes and beyond.' },
+  {
+    num: '01',
+    icon: Workflow,
+    title: 'Workflow Automation',
+    problem:
+      'Teams lose hours every week copying details between forms, spreadsheets, project boards, and billing tools—causing delays and avoidable mistakes.',
+    solution:
+      'We connect the business tools you already use so recurring multi-step tasks happen automatically in the background.',
+    howItWorks:
+      'A trigger event (such as a new order, form submission, or payment) starts a reliable chain that updates your records, creates team tasks, and sends confirmations.',
+    benefit:
+      'Fewer manual handoffs, cleaner internal records, and more capacity for your team to focus on client delivery.',
+  },
+  {
+    num: '02',
+    icon: MessageSquare,
+    title: 'WhatsApp & Email Automation',
+    problem:
+      'Customers message at all hours, while busy staff struggle to reply promptly, send reminders, or keep follow-ups consistent across WhatsApp and email.',
+    solution:
+      'We build structured WhatsApp and email communication flows that respond immediately, share key information, and keep clients updated automatically.',
+    howItWorks:
+      'When someone reaches out or books a call, the system sends a clear, tailored reply, schedules timely reminders, and notifies your team when human attention is needed.',
+    benefit:
+      'Faster response times, consistent customer communication, and fewer enquiries going cold after hours.',
+  },
+  {
+    num: '03',
+    icon: Target,
+    title: 'Lead Management',
+    problem:
+      'Enquiries arrive from websites, ads, and direct messages without a single tracking system—making it easy to lose track of who needs a follow-up.',
+    solution:
+      'We set up a centralized lead capture and routing system that records every prospect, organizes their details, and keeps follow-up stages visible.',
+    howItWorks:
+      'Every new enquiry is automatically captured, tagged by service interest or urgency, assigned to the right person, and tracked through clear follow-up stages.',
+    benefit:
+      'Complete visibility over your sales pipeline, faster lead qualification, and zero forgotten opportunities.',
+  },
+  {
+    num: '04',
+    icon: Brain,
+    title: 'AI-Powered Systems',
+    problem:
+      'Teams spend significant time reading long enquiries, sorting incoming requests, drafting routine replies, and summarizing notes across documents.',
+    solution:
+      'We integrate practical AI assistants into your daily workflows to organize unstructured information, draft responses, and support faster decision-making.',
+    howItWorks:
+      'AI reviews incoming messages or documents using your business guidelines, summarizes key points, suggests or routes next actions, and keeps humans in control of final approvals.',
+    benefit:
+      'Faster preparation and triage without sacrificing accuracy, tone, or human oversight.',
+  },
 ];
 
-export default function Services() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const sectionOpacity = useTransform(scrollYProgress, [0, 0.16, 0.86, 1], [0, 1, 1, 0.16]);
-  const sectionY = useTransform(scrollYProgress, [0, 0.22, 0.82, 1], [56, 0, 0, -34]);
-
+export default function Services({ onEnquire }: ServicesProps) {
   return (
-    <section id="services" ref={ref} className="relative py-32 overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.015)_0%,transparent_60%)]" />
-
-      <motion.div style={{ opacity: sectionOpacity, y: sectionY }} className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
+    <section id="services" className="relative py-24 md:py-32 scroll-mt-20 border-t border-white/10">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
         <motion.div
           variants={itemReveal}
           initial="hidden"
@@ -33,69 +72,118 @@ export default function Services() {
           viewport={softViewport}
           className="mb-4"
         >
-          <span className="text-xs tracking-[0.35em] uppercase text-gray-600 font-sans">
-            05 — Services
+          <span className="text-xs tracking-[0.35em] uppercase text-gray-400 font-sans">
+            05 — Core Services
           </span>
         </motion.div>
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 md:mb-20 gap-6">
           <motion.h2
-            className="font-serif text-[clamp(2.5rem,6vw,5rem)] font-light text-white leading-[0.9]"
+            className="font-serif text-[clamp(2.5rem,6vw,4.75rem)] font-light text-white leading-[0.95]"
             variants={sectionReveal}
             initial="hidden"
             whileInView="show"
             viewport={softViewport}
           >
-            What We<br />Automate
+            What We Build
           </motion.h2>
           <motion.p
-            className="font-sans text-sm text-gray-500 max-w-xs leading-relaxed"
+            className="font-sans text-sm text-gray-400 max-w-md leading-relaxed"
             variants={itemReveal}
             initial="hidden"
             whileInView="show"
             viewport={softViewport}
           >
-            From a single workflow to a fully automated operation — we build systems that work around the clock.
+            Four focused capabilities designed in plain business terms—solving real operational bottlenecks without unnecessary complexity.
           </motion.p>
         </div>
 
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/5"
+          className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-white/10 border border-white/10"
           variants={groupReveal}
           initial="hidden"
           whileInView="show"
           viewport={softViewport}
         >
-          {services.map((service, i) => {
+          {services.map((service) => {
             const Icon = service.icon;
             return (
-              <motion.div
-                key={i}
-                className="group bg-black p-7 hover:bg-white/[0.025] transition-all duration-500 cursor-default relative overflow-hidden"
+              <motion.article
+                key={service.title}
+                className="group bg-black p-8 md:p-10 hover:bg-white/[0.02] transition-colors duration-300 flex flex-col justify-between gap-8"
                 variants={cardReveal}
               >
-                <div className="absolute top-0 left-0 w-0 h-px bg-white/30 group-hover:w-full transition-all duration-500" />
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2.5 border border-white/15 group-hover:border-white/35 transition-colors">
+                        <Icon size={16} className="text-white" strokeWidth={1.5} />
+                      </div>
+                      <span className="font-serif text-base text-gray-400">{service.num}</span>
+                    </div>
+                    <span className="text-[11px] tracking-[0.2em] uppercase text-gray-500 font-sans">
+                      Core Offering
+                    </span>
+                  </div>
 
-                <div className="mb-5 p-2 border border-white/8 inline-flex group-hover:border-white/20 transition-colors">
-                  <Icon size={15} className="text-gray-500 group-hover:text-white transition-colors" strokeWidth={1.5} />
+                  <h3 className="font-serif text-3xl font-light text-white mb-6">
+                    {service.title}
+                  </h3>
+
+                  <div className="space-y-4">
+                    <div className="border-l border-white/15 pl-4">
+                      <span className="text-[11px] tracking-[0.2em] uppercase text-gray-400 font-sans block mb-1">
+                        The Problem
+                      </span>
+                      <p className="font-sans text-sm text-gray-300 leading-relaxed">
+                        {service.problem}
+                      </p>
+                    </div>
+
+                    <div className="border-l border-white/15 pl-4">
+                      <span className="text-[11px] tracking-[0.2em] uppercase text-gray-400 font-sans block mb-1">
+                        The Solution
+                      </span>
+                      <p className="font-sans text-sm text-gray-300 leading-relaxed">
+                        {service.solution}
+                      </p>
+                    </div>
+
+                    <div className="border-l border-white/15 pl-4">
+                      <span className="text-[11px] tracking-[0.2em] uppercase text-gray-400 font-sans block mb-1">
+                        How It Works
+                      </span>
+                      <p className="font-sans text-sm text-gray-400 leading-relaxed">
+                        {service.howItWorks}
+                      </p>
+                    </div>
+
+                    <div className="border-l border-white/35 pl-4">
+                      <span className="text-[11px] tracking-[0.2em] uppercase text-white font-sans block mb-1">
+                        Business Benefit
+                      </span>
+                      <p className="font-sans text-sm text-white/90 leading-relaxed">
+                        {service.benefit}
+                      </p>
+                    </div>
+                  </div>
                 </div>
 
-                <h3 className="font-sans text-sm font-medium text-white/80 group-hover:text-white mb-3 tracking-wide transition-colors">
-                  {service.title}
-                </h3>
-
-                <p className="font-sans text-xs text-gray-600 group-hover:text-gray-400 leading-relaxed transition-colors">
-                  {service.desc}
-                </p>
-
-                <div className="mt-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <span className="text-xs text-gray-500 tracking-widest uppercase font-sans">Learn more →</span>
+                <div className="pt-4 border-t border-white/10">
+                  <button
+                    type="button"
+                    onClick={() => onEnquire(service.title)}
+                    className="group/btn inline-flex items-center gap-3 text-xs tracking-[0.2em] uppercase font-sans text-white border border-white/25 hover:border-white hover:bg-white hover:text-black px-5 py-3 transition-all duration-300"
+                  >
+                    Enquire About {service.title}
+                    <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
+                  </button>
                 </div>
-              </motion.div>
+              </motion.article>
             );
           })}
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 }

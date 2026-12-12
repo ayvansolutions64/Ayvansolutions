@@ -1,63 +1,52 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { Clock, AlertCircle, TrendingUp, Zap, CheckCircle2 } from 'lucide-react';
-import { cardReveal, groupReveal, sectionReveal, softViewport } from '../lib/motion';
+import { motion } from 'framer-motion';
+import { Clock, ShieldCheck, MessageSquare, Layers, CheckCircle2 } from 'lucide-react';
+import { cardReveal, groupReveal, itemReveal, sectionReveal, softViewport } from '../lib/motion';
 
 const cards = [
   {
     icon: Clock,
-    title: 'Save Time',
-    desc: 'Automate hours of manual work daily. Reclaim productive capacity for high-value strategic work.',
-    stat: '40%',
-    statLabel: 'avg. time saved',
+    tag: '01 / Capacity',
+    title: 'Reclaim Productive Hours',
+    desc: 'Replace repetitive daily admin—manual status updates, sheet updates, and routine task creation—with automated runs.',
   },
   {
-    icon: AlertCircle,
-    title: 'Reduce Human Error',
-    desc: 'Eliminate costly mistakes from repetitive manual data entry and processing tasks.',
-    stat: '99.8%',
-    statLabel: 'accuracy rate',
+    icon: ShieldCheck,
+    tag: '02 / Accuracy',
+    title: 'Reduce Manual Errors',
+    desc: 'Structured rules and automated transfers prevent missed fields, duplicate entries, and overlooked handoffs between staff.',
   },
   {
-    icon: TrendingUp,
-    title: 'Increase Productivity',
-    desc: 'Your team focuses on creative, strategic work while automation handles the routine.',
-    stat: '3x',
-    statLabel: 'output increase',
+    icon: MessageSquare,
+    tag: '03 / Responsiveness',
+    title: 'Reply Without Delay',
+    desc: 'Ensure every incoming WhatsApp or email enquiry receives prompt, accurate acknowledgement and routing.',
   },
   {
-    icon: Zap,
-    title: 'Scale Faster',
-    desc: 'Grow your operations without proportionally increasing headcount or overhead costs.',
-    stat: '10x',
-    statLabel: 'faster scaling',
+    icon: Layers,
+    tag: '04 / Scalability',
+    title: 'Grow Without Bottlenecks',
+    desc: 'Handle more leads, orders, and client onboarding steps without forcing your core team to work late on admin.',
   },
   {
     icon: CheckCircle2,
-    title: 'Improve Consistency',
-    desc: 'Every process runs identically, every time. Consistent quality at any volume.',
-    stat: '100%',
-    statLabel: 'process consistency',
+    tag: '05 / Consistency',
+    title: 'Reliable Execution',
+    desc: 'Every checklist, notification, and follow-up sequence runs the exact same way every time—regardless of how busy the week gets.',
   },
 ];
 
 export default function WhyAutomation() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const labelOpacity = useTransform(scrollYProgress, [0, 0.12], [0, 1]);
-  const sectionOpacity = useTransform(scrollYProgress, [0, 0.16, 0.86, 1], [0, 1, 1, 0.16]);
-  const sectionY = useTransform(scrollYProgress, [0, 0.22, 0.82, 1], [56, 0, 0, -34]);
-
   return (
-    <section ref={ref} className="relative py-32 overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(255,255,255,0.015)_0%,transparent_60%)]" />
-
-      <motion.div style={{ opacity: sectionOpacity, y: sectionY }} className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
+    <section id="why-automation" className="relative py-24 md:py-32 scroll-mt-20 border-t border-white/10">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
         <motion.div
-          style={{ opacity: labelOpacity }}
+          variants={itemReveal}
+          initial="hidden"
+          whileInView="show"
+          viewport={softViewport}
           className="mb-4"
         >
-          <span className="text-xs tracking-[0.35em] uppercase text-gray-600 font-sans">
+          <span className="text-xs tracking-[0.35em] uppercase text-gray-400 font-sans">
             03 — Why Automation
           </span>
         </motion.div>
@@ -67,63 +56,67 @@ export default function WhyAutomation() {
           initial="hidden"
           whileInView="show"
           viewport={softViewport}
-          className="mb-20"
+          className="mb-14 md:mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6"
         >
-          <h2 className="font-serif text-[clamp(2.5rem,6vw,5rem)] font-light text-white leading-[0.9] mb-4">
+          <h2 className="font-serif text-[clamp(2.5rem,6vw,4.75rem)] font-light text-white leading-[0.95]">
             Why It Matters
           </h2>
-          <p className="font-sans text-sm text-gray-500 max-w-md leading-relaxed">
-            Automation is no longer a luxury — it's the foundation of efficient, scalable businesses.
+          <p className="font-sans text-sm text-gray-400 max-w-md leading-relaxed">
+            Most operational delays do not come from a lack of effort—they come from disconnected tools and tasks that still depend on someone remembering to do them manually.
           </p>
         </motion.div>
 
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/10 border border-white/10"
           variants={groupReveal}
           initial="hidden"
           whileInView="show"
           viewport={softViewport}
         >
-          {cards.map((card, i) => {
+          {cards.map((card) => {
             const Icon = card.icon;
             return (
               <motion.div
-                key={i}
-                className="group bg-black p-8 hover:bg-white/[0.02] transition-colors duration-500 cursor-default"
+                key={card.tag}
+                className="group bg-black p-8 hover:bg-white/[0.025] transition-colors duration-300 flex flex-col justify-between"
                 variants={cardReveal}
               >
-                <div className="flex items-start justify-between mb-6">
-                  <div className="p-2 border border-white/10 group-hover:border-white/20 transition-colors">
-                    <Icon size={16} className="text-gray-400 group-hover:text-white transition-colors" strokeWidth={1.5} />
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="p-2.5 border border-white/15 group-hover:border-white/30 transition-colors">
+                      <Icon size={16} className="text-gray-300 group-hover:text-white transition-colors" strokeWidth={1.5} />
+                    </div>
+                    <span className="font-sans text-[11px] text-gray-400 tracking-[0.2em] uppercase">
+                      {card.tag}
+                    </span>
                   </div>
-                  <div className="text-right">
-                    <div className="font-serif text-2xl text-white/90">{card.stat}</div>
-                    <div className="font-sans text-xs text-gray-600 tracking-widest uppercase">{card.statLabel}</div>
-                  </div>
+
+                  <h3 className="font-sans text-base font-medium text-white mb-3 tracking-wide">
+                    {card.title}
+                  </h3>
+                  <p className="font-sans text-sm text-gray-400 leading-relaxed">
+                    {card.desc}
+                  </p>
                 </div>
 
-                <h3 className="font-sans text-sm font-medium text-white mb-3 tracking-wide">
-                  {card.title}
-                </h3>
-                <p className="font-sans text-xs text-gray-500 leading-relaxed">
-                  {card.desc}
-                </p>
-
-                <div className="mt-6 h-px bg-white/0 group-hover:bg-white/10 transition-colors duration-500" />
+                <div className="mt-8 h-px bg-white/10 group-hover:bg-white/25 transition-colors duration-300" />
               </motion.div>
             );
           })}
 
           <motion.div
-            className="md:col-span-2 bg-black p-8 flex items-center justify-center border-t border-white/5"
+            className="bg-black p-8 flex flex-col justify-center items-start md:items-center text-left md:text-center"
             variants={cardReveal}
           >
-            <p className="font-serif text-[clamp(1.3rem,3vw,2rem)] text-white/70 text-center font-light italic leading-relaxed">
-              Time is the only asset<br />you can never earn back.
+            <span className="text-[11px] tracking-[0.25em] uppercase text-gray-500 font-sans mb-3">
+              Core Principle
+            </span>
+            <p className="font-serif text-[clamp(1.4rem,2.6vw,2rem)] text-white/90 font-light italic leading-relaxed">
+              Let people handle judgment and relationships. Let systems handle the repetition.
             </p>
           </motion.div>
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 }
