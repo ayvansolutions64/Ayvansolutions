@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import HCaptcha from '@hcaptcha/react-hcaptcha';
-import { AlertCircle, ArrowRight, Check, CheckCircle2, Copy, Instagram, Linkedin, Mail, Youtube } from 'lucide-react';
+import { AlertCircle, ArrowRight, Check, CheckCircle2, Copy, Mail } from 'lucide-react';
+import { SOCIAL_LINKS } from '../lib/socials';
+import { SocialIcon } from './SocialLinks';
 import { itemReveal, sectionReveal, softViewport } from '../lib/motion';
 import {
   DEFAULT_HCAPTCHA_SITE_KEY,
@@ -21,19 +23,6 @@ import {
 interface ContactProps {
   selectedService?: string;
   onClearService?: () => void;
-}
-
-function XIcon({ className = '' }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  );
 }
 
 export default function Contact({ selectedService = '', onClearService }: ContactProps) {
@@ -267,86 +256,27 @@ export default function Contact({ selectedService = '', onClearService }: Contac
                   </button>
                 </div>
 
-                <div className="pt-4 border-t border-white/10 space-y-4">
-                  <a
-                    href="https://www.instagram.com/ayvansolutions"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Follow Ayvan solutions on Instagram (@ayvansolutions)"
-                    className="flex items-center gap-3.5 group w-fit"
-                  >
-                    <div className="p-2.5 border border-white/15 group-hover:border-white/40 transition-colors shrink-0">
-                      <Instagram size={15} className="text-white" strokeWidth={1.5} />
-                    </div>
-                    <div>
-                      <span className="text-[11px] tracking-[0.2em] uppercase text-gray-400 font-sans block">
-                        Instagram
-                      </span>
-                      <span className="text-sm text-white group-hover:underline font-sans">
-                        Ayvan solutions (@ayvansolutions)
-                      </span>
-                    </div>
-                  </a>
-
-                  <a
-                    href="https://www.linkedin.com/in/ayvan-solutions-483b8b413/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Connect with Ayvan Solutions on LinkedIn"
-                    className="flex items-center gap-3.5 group w-fit"
-                  >
-                    <div className="p-2.5 border border-white/15 group-hover:border-white/40 transition-colors shrink-0">
-                      <Linkedin size={15} className="text-white" strokeWidth={1.5} />
-                    </div>
-                    <div>
-                      <span className="text-[11px] tracking-[0.2em] uppercase text-gray-400 font-sans block">
-                        LinkedIn
-                      </span>
-                      <span className="text-sm text-white group-hover:underline font-sans">
-                        LinkedIn
-                      </span>
-                    </div>
-                  </a>
-
-                  <a
-                    href="https://x.com/ayvan_solutions"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Follow Ayvan Solutions on X (@ayvan_solutions)"
-                    className="flex items-center gap-3.5 group w-fit"
-                  >
-                    <div className="p-2.5 border border-white/15 group-hover:border-white/40 transition-colors shrink-0">
-                      <XIcon className="w-[15px] h-[15px] text-white" />
-                    </div>
-                    <div>
-                      <span className="text-[11px] tracking-[0.2em] uppercase text-gray-400 font-sans block">
-                        X
-                      </span>
-                      <span className="text-sm text-white group-hover:underline font-sans">
-                        X (@ayvan_solutions)
-                      </span>
-                    </div>
-                  </a>
-
-                  <a
-                    href="https://www.youtube.com/@AyvanSolutions"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Subscribe to Ayvan Solutions on YouTube (@AyvanSolutions)"
-                    className="flex items-center gap-3.5 group w-fit"
-                  >
-                    <div className="p-2.5 border border-white/15 group-hover:border-white/40 transition-colors shrink-0">
-                      <Youtube size={15} className="text-white" strokeWidth={1.5} />
-                    </div>
-                    <div>
-                      <span className="text-[11px] tracking-[0.2em] uppercase text-gray-400 font-sans block">
-                        YouTube
-                      </span>
-                      <span className="text-sm text-white group-hover:underline font-sans">
-                        YouTube (@AyvanSolutions)
-                      </span>
-                    </div>
-                  </a>
+                <div className="pt-4 border-t border-white/10">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    {SOCIAL_LINKS.map((social) => (
+                      <a
+                        key={social.id}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={social.ariaLabel}
+                        className="flex items-center gap-2.5 border border-white/15 hover:border-white/45 hover:bg-white/[0.03] px-3.5 py-2.5 text-white transition-colors group"
+                      >
+                        <SocialIcon
+                          id={social.id}
+                          className="w-[15px] h-[15px] text-gray-300 group-hover:text-white transition-colors shrink-0"
+                        />
+                        <span className="text-xs tracking-wide font-sans text-gray-200 group-hover:text-white transition-colors">
+                          {social.name}
+                        </span>
+                      </a>
+                    ))}
+                  </div>
                 </div>
 
                 <div className="pt-4 border-t border-white/10">

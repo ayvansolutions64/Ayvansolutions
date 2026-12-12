@@ -1,4 +1,6 @@
-import { Instagram, Linkedin, Mail, Youtube } from 'lucide-react';
+import { Mail } from 'lucide-react';
+import { SOCIAL_LINKS } from '../lib/socials';
+import { SocialIcon } from './SocialLinks';
 
 const navLinks = [
   { label: 'Vision', href: '#vision' },
@@ -7,19 +9,6 @@ const navLinks = [
   { label: 'Demonstrations', href: '#portfolio' },
   { label: 'Contact', href: '#contact' },
 ];
-
-function XIcon({ className = '' }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  );
-}
 
 export default function Footer() {
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -74,65 +63,33 @@ export default function Footer() {
             <span className="text-xs tracking-[0.25em] uppercase text-gray-400 font-sans block mb-5">
               Contact
             </span>
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-3.5">
               <a
                 href="mailto:hello@ayvansolutions.com"
                 className="flex items-center gap-3 group w-fit"
               >
-                <Mail size={14} className="text-gray-300 group-hover:text-white transition-colors" strokeWidth={1.5} />
+                <Mail size={14} className="text-gray-300 group-hover:text-white transition-colors shrink-0" strokeWidth={1.5} />
                 <span className="text-xs text-gray-300 group-hover:text-white transition-colors font-sans">
                   hello@ayvansolutions.com
                 </span>
               </a>
-              <a
-                href="https://www.instagram.com/ayvansolutions"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow Ayvan solutions on Instagram (@ayvansolutions)"
-                className="flex items-center gap-3 group w-fit"
-              >
-                <Instagram size={14} className="text-gray-300 group-hover:text-white transition-colors" strokeWidth={1.5} />
-                <span className="text-xs text-gray-300 group-hover:text-white transition-colors font-sans">
-                  Ayvan solutions (@ayvansolutions)
-                </span>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/ayvan-solutions-483b8b413/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Connect with Ayvan Solutions on LinkedIn"
-                className="flex items-center gap-3 group w-fit"
-              >
-                <Linkedin size={14} className="text-gray-300 group-hover:text-white transition-colors" strokeWidth={1.5} />
-                <span className="text-xs text-gray-300 group-hover:text-white transition-colors font-sans">
-                  LinkedIn
-                </span>
-              </a>
-              <a
-                href="https://x.com/ayvan_solutions"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow Ayvan Solutions on X (@ayvan_solutions)"
-                className="flex items-center gap-3 group w-fit"
-              >
-                <XIcon className="w-[14px] h-[14px] text-gray-300 group-hover:text-white transition-colors" />
-                <span className="text-xs text-gray-300 group-hover:text-white transition-colors font-sans">
-                  X (@ayvan_solutions)
-                </span>
-              </a>
-              <a
-                href="https://www.youtube.com/@AyvanSolutions"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Subscribe to Ayvan Solutions on YouTube (@AyvanSolutions)"
-                className="flex items-center gap-3 group w-fit"
-              >
-                <Youtube size={14} className="text-gray-300 group-hover:text-white transition-colors" strokeWidth={1.5} />
-                <span className="text-xs text-gray-300 group-hover:text-white transition-colors font-sans">
-                  YouTube
-                </span>
-              </a>
-              <p className="text-xs text-gray-500 font-sans leading-relaxed max-w-xs">
+              {SOCIAL_LINKS.map((social) => (
+                <a
+                  key={social.id}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.ariaLabel}
+                  className="flex items-center gap-3 group w-fit text-gray-300 hover:text-white transition-colors"
+                >
+                  <SocialIcon
+                    id={social.id}
+                    className="w-[14px] h-[14px] text-gray-300 group-hover:text-white transition-colors shrink-0"
+                  />
+                  <span className="text-xs font-sans">{social.name}</span>
+                </a>
+              ))}
+              <p className="text-xs text-gray-500 font-sans leading-relaxed max-w-xs pt-1">
                 Email us directly to discuss workflow automation, messaging systems, or AI-assisted operations.
               </p>
             </div>
